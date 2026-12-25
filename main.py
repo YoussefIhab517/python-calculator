@@ -1,4 +1,3 @@
-
 import tkinter as tk
 
 root = tk.Tk()
@@ -27,13 +26,13 @@ buttons_text = [
 # Create buttons
 for i, row in enumerate(buttons_text):
     for j, text in enumerate(row):
-        button = tk.Button(root, text=text)
+        button = tk.Button(root, text=text,)
         button.grid(
             row=i + 1,
             column=j,
             padx=3,
             pady=3,
-            sticky="nsew"
+            sticky="nsew",
         )
 
 root.mainloop()
