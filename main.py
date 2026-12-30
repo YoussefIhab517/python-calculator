@@ -1,9 +1,15 @@
 import tkinter as tk
+from tkinter import ttk
 from calculator import Calculator
 
-def onclick(calc:Calculator,label:tk.Label,text:str):
+def onclick(calc:Calculator,label:ttk.Label,text:str):
     calc.input(text)
-    label['text']= calc.current_input
+    if calc.first_operand is None:
+        label['text']= calc.current_input
+    elif calc.operator is None:
+        label['text'] = str(calc.first_operand)
+    else:
+        label['text'] = str(calc.first_operand) + calc.operator + calc.current_input
 calc = Calculator()
 root = tk.Tk()
 root.title("Python Calculator")
@@ -17,7 +23,7 @@ for row in range(6):
     root.rowconfigure(row, weight=1)
 
 # Display
-label = tk.Label(root, text="Display")
+label = ttk.Label(root, text="Display")
 label.grid(row=0, column=0, columnspan=3, sticky="nsew")
 
 # Button layout
@@ -34,7 +40,7 @@ buttons_text = [
 buttons = []
 for i, row in enumerate(buttons_text):
     for j, text in enumerate(row):
-        button = tk.Button(root, text=text,command= lambda t=text: onclick(calc,label,t))
+        button = ttk.Button(root, text=text,command= lambda t=text: onclick(calc,label,t))
         button.grid(
             row=i + 1,
             column=j,
@@ -43,6 +49,4 @@ for i, row in enumerate(buttons_text):
             sticky="nsew",
         )
         buttons.append(button)
-for i in buttons:
-    tk.Button
 root.mainloop()
