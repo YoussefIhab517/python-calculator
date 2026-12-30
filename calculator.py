@@ -60,6 +60,6 @@ class Calculator:
         if self.current_input == "":
             return
         else:
-            temp =self.current_input[-1]
+            temp =self.current_input[:-1]
             self.current_input = temp
         return
