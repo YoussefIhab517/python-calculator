@@ -1,2 +1,0 @@
-back space function 
-style (stretching buttons, colors)
