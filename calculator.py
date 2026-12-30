@@ -17,7 +17,7 @@ class Calculator:
             self.set_operator(digit)
         elif digit == 'C':
             self.clear()
-        elif digit == 'backspace':
+        elif digit == 'Back':
             self.backspace()
     def set_operator(self,operator):
         if self.operator is None:
@@ -57,5 +57,9 @@ class Calculator:
         self.first_operand = None
         self.operator = None
     def backspace(self):
-        # make a backspace
+        if self.current_input == "":
+            return
+        else:
+            temp =self.current_input[-1]
+            self.current_input = temp
         return
